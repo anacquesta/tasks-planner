@@ -17,7 +17,7 @@ const parseJira = (raw: string) => {
   const key = match[1].toUpperCase();
   let url = value.match(/https?:\/\/[^\s)]+/i)?.[0] || `https://${"edp.atlassian.net"}/browse/${key}`;
   url = url.replace(/[.,;]+$/, "");
-  return { key, url };
+  const label = value.match(/\\[([A-Z][A-Z0-9]+-\\d+)\\]\\s*([^\\n\\]]*?)(?:\\s*-\\s*Jira)?\\s*\\)?\\s*\\(/i);\n  const title = label?.[2]?.trim() || key;\n  return { key, url, title };
 };
 
 export default function Home() {
@@ -90,7 +90,7 @@ export default function Home() {
     if (!parsed || !taskForm.developerId || !Number.isFinite(hours) || hours <= 0) return;
     if (sprint.tasks.some(t => t.key === parsed.key && t.id !== editingTask)) { setError("Essa task já está cadastrada nesta sprint."); return; }
     const title = parsed.key;
-    const task: Task = { id: editingTask || uid(), key: parsed.key, title, url: parsed.url, developerId: taskForm.developerId, hours };
+    const task: Task = { id: editingTask || uid(), key: parsed.key, title: parsed.title, url: parsed.url, developerId: taskForm.developerId, hours };
     const tasks = editingTask ? sprint.tasks.map(t => t.id === editingTask ? { ...task, title: t.title } : t) : [...sprint.tasks, task];
     const next = { ...store, sprints: store.sprints.map(s => s.id === sprint.id ? { ...s, tasks } : s) };
     if (await persist(next)) { setTaskForm({link:"",developerId:"",hours:""}); setEditingTask(null); setShowTask(false); }
