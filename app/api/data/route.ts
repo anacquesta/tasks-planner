@@ -18,7 +18,7 @@ export async function GET() {
     const response = await fetch(`${api}?ref=${branch}`, { headers: headers(), cache: "no-store" });
     if (!response.ok) throw new Error(`GitHub respondeu ${response.status}`);
     const file = await response.json();
-    const decoded = Buffer.from(file.content.replace(/\\n/g, ""), "base64").toString("utf8");
+    const decoded = Buffer.from(file.content.replace(/\n/g, ""), "base64").toString("utf8");
     return NextResponse.json(JSON.parse(decoded), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Falha ao carregar dados." }, { status: 500 });
