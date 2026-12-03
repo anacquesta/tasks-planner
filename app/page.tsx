@@ -17,7 +17,9 @@ const parseJira = (raw: string) => {
   const key = match[1].toUpperCase();
   let url = value.match(/https?:\/\/[^\s)]+/i)?.[0] || `https://${"edp.atlassian.net"}/browse/${key}`;
   url = url.replace(/[.,;]+$/, "");
-  const label = value.match(/\\[([A-Z][A-Z0-9]+-\\d+)\\]\\s*([^\\n\\]]*?)(?:\\s*-\\s*Jira)?\\s*\\)?\\s*\\(/i);\n  const title = label?.[2]?.trim() || key;\n  return { key, url, title };
+  const label = value.match(/\[([A-Z][A-Z0-9]+-\d+)\]\s*([^\n\]]*?)(?:\s*-\s*Jira)?\s*\)?\s*\(/i);
+  const title = label?.[2]?.trim() || key;
+  return { key, url, title };
 };
 
 export default function Home() {
