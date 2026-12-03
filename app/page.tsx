@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Activity, Archive, ArrowDownUp, CalendarDays, Check, ChevronDown, ChevronRight, CircleAlert, Clock3, Code2, ExternalLink, Layers3, Link2, Plus, RefreshCw, Save, Trash2, Users, X } from "lucide-react";
 
 type Dev = { id: string; name: string; capacity: number };
@@ -74,18 +74,18 @@ export default function Home() {
   const utilization = totalCapacity ? Math.min(100, totalUsed / totalCapacity * 100) : 0;
   const sortedSprints = useMemo(() => [...store.sprints].sort((a,b) => b.start.localeCompare(a.start)), [store.sprints]);
 
-  const createSprint = async (event: React.FormEvent) => {
+  const createSprint = async (event: FormEvent) => {
     event.preventDefault();
     if (!sprintForm.name.trim() || !sprintForm.start || !sprintForm.end || sprintForm.end < sprintForm.start) return;
     const nextSprint: Sprint = { id: uid(), name: sprintForm.name.trim(), start: sprintForm.start, end: sprintForm.end, developers: [], tasks: [], createdAt: new Date().toISOString() };
     if (await persist({ sprints: [nextSprint, ...store.sprints] })) { setSelected(nextSprint.id); setSprintForm({name:"",start:"",end:""}); setShowSprint(false); setTab("overview"); }
   };
-  const addDeveloper = async (event: React.FormEvent) => {
+  const addDeveloper = async (event: FormEvent) => {
     event.preventDefault(); if (!sprint || !devForm.name.trim() || Number(devForm.capacity) <= 0) return;
     const next = { ...store, sprints: store.sprints.map(s => s.id === sprint.id ? { ...s, developers: [...s.developers, { id: uid(), name: devForm.name.trim(), capacity: Number(devForm.capacity) }] } : s) };
     if (await persist(next)) { setDevForm({name:"",capacity:"40"}); setShowDev(false); }
   };
-  const addTask = async (event: React.FormEvent) => {
+  const addTask = async (event: FormEvent) => {
     event.preventDefault(); if (!sprint) return;
     const parsed = parseJira(taskForm.link);
     const hours = Number(taskForm.hours);
