@@ -37,7 +37,16 @@
           "capacity": 84
         }
       ],
-      "tasks": [],
+      "tasks": [
+        {
+          "id": "28d70441-7540-4795-ae44-a9e88a45e63c",
+          "key": "PGDC-12649",
+          "title": "PGDC-12649",
+          "url": "https://edp.atlassian.net/jira/browse/PGDC-12649",
+          "developerId": "e815fd4d-06f4-42be-a62e-bdfae5105f18",
+          "hours": 88
+        }
+      ],
       "createdAt": "2026-12-04T12:26:00.204Z"
     }
   ]
