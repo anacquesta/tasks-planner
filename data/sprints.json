@@ -85,6 +85,14 @@
           "url": "https://edp.atlassian.net/jira/browse/PGDC-12686",
           "developerId": "2c6c0440-3087-4b2b-8eef-d38bab270c5b",
           "hours": 8
+        },
+        {
+          "id": "2123e7ec-7b60-432c-9b29-a0f9ba14b54e",
+          "key": "PGDC-12675",
+          "title": "PGDC-12675",
+          "url": "https://edp.atlassian.net/jira/browse/PGDC-12675",
+          "developerId": "2c6c0440-3087-4b2b-8eef-d38bab270c5b",
+          "hours": 8
         }
       ],
       "createdAt": "2026-12-04T12:26:00.204Z"
