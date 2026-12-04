@@ -30,6 +30,11 @@
           "id": "e22e02d1-7aca-4e10-ab35-cbe42f4e9bad",
           "name": "João D. Lima",
           "capacity": 0
+        },
+        {
+          "id": "907d6308-f467-4b32-b1c1-fb98006e6a7c",
+          "name": "Ana Acquesta",
+          "capacity": 84
         }
       ],
       "tasks": [],
